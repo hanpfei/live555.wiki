@@ -129,6 +129,22 @@ $ ffplay rtsp://10.240.248.20:8000/raw_h264_stream.264
 
 live555 源码主要由八个部分组成：UsageEnvironment，BasicUsageEnvironment，groupsock，liveMedia，mediaServer，proxyServer，testProgs，WindowsAudioInputDevice。
 
+各个部分的代码量如下表所示：
+
+子模块| 文件个数 | 代码量（行） |
+-------|----------|----------|
+UsageEnvironment | 3 | 162 |
+BasicUsageEnvironment | 6 | 1187 |
+groupsock | 8 | 2672 |
+liveMedia | 168 | 49552 |
+mediaServer | 2 | 332 |
+proxyServer | 1 | 251 |
+WindowsAudioInputDevice | 4 | 1037 |
+testProgs | 32 | 6510 |
+总共 | 224 | 61703 |
+
+各个部分的简要说明如下。
+
 ## UsageEnvironment 和 BasicUsageEnvironment
 UsageEnvironment 中的 "[UsageEnvironment](http://www.live555.com/liveMedia/doxygen/html/classUsageEnvironment.html)" 和 "[TaskScheduler](http://www.live555.com/liveMedia/doxygen/html/classTaskScheduler.html)" 类用于调度延迟的事件，为异步的读事件分配处理程序，以及输出错误/警告消息。UsageEnvironment 中的 "[HashTable](http://www.live555.com/liveMedia/doxygen/html/classHashTable.html)" 类还为范型哈希表定义了接口，由其余的代码使用。UsageEnvironment 中的都是抽象类；它们必须在实现中被继承。这些子类可以利用它运行的环境的特定属性，比如它的 GUI 和/或脚本环境。
 
